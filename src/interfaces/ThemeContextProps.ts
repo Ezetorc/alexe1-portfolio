@@ -1,6 +1,6 @@
 import { Theme } from "../types/Theme";
 
-export interface ThemeContextProps {
+export default interface ThemeContextProps {
   theme: Theme;
   setTheme: (theme: Theme) => void;
 }

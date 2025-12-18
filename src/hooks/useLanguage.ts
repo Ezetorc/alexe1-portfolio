@@ -1,27 +1,17 @@
-import { useContext } from "react";
-import { LanguageContext } from "../context/LanguageContext";
-import { languages } from "../constants/languages";
+import { useContext } from 'react'
+import { LanguageContext } from '../context/LanguageContext'
+import { dictionaries } from '../constants/dictionaries'
 
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-
+export function useLanguage () {
+  const context = useContext(LanguageContext)
   if (!context) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+    throw new Error('useLanguage must be used within a LanguageProvider')
   }
-
-  const {
-    currentLanguage,
-    setCurrentLanguage,
-    showLanguageSelector,
-    setShowLanguageSelector,
-  } = context;
-  const traductions = languages[currentLanguage];
+  const { language } = context
+  const texts = dictionaries[language]
 
   return {
-    currentLanguage,
-    setCurrentLanguage,
-    showLanguageSelector,
-    setShowLanguageSelector,
-    traductions,
-  };
+    ...context,
+    texts
+  }
 }

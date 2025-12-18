@@ -1,12 +1,21 @@
-import { GameInfoProps } from "../interfaces/GameInfoProps";
+import GameProperties from '../interfaces/GameProperties'
 
-export const games: GameInfoProps = {
+export const games: { [key: string]: GameProperties } = {
+  theNorisProject: {
+    identifier: 'theNorisProject',
+    links: {
+      gamejolt: 'https://gamejolt.com/games/thenorisproject/787238',
+      itchio: 'https://alexe1.itch.io/the-noris-project'
+    }
+  },
   krypto: {
-    name: "Krypto",
-    playstore:
-      "https://play.google.com/store/apps/details?id=com.alexe1dev.Krypto&hl=es_AR&gl=US",
-    itchio: "https://alexe1.itch.io/krypto",
-    privacyPath: "/krypto/privacy",
+    identifier: 'krypto',
+    links: {
+      playstore:
+        'https://play.google.com/store/apps/details?id=com.alexe1dev.Krypto&hl=es_AR&gl=US',
+      itchio: 'https://alexe1.itch.io/krypto',
+      privacy: '/krypto/privacy'
+    },
     privacyText: `
         alexe1dev built the Krypto app as a Free app. This SERVICE is provided by alexe1dev 
         at no cost and is intended for use as is.
@@ -95,11 +104,6 @@ export const games: GameInfoProps = {
   
         If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at
         alexe1developer777@gmail.com.
-    `,
-  },
-  tnp: {
-    name: "The Noris Project",
-    gamejolt: "https://gamejolt.com/games/thenorisproject/787238",
-    itchio: "https://alexe1.itch.io/the-noris-project",
-  },
-};
+    `
+  }
+}

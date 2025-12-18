@@ -1,6 +1,6 @@
 import { createContext, useState, ReactNode, useEffect } from "react";
 import { Theme } from "../types/Theme";
-import { ThemeContextProps } from "../interfaces/ThemeContextProps";
+import ThemeContextProps from "../interfaces/ThemeContextProps";
 
 export const ThemeContext = createContext<ThemeContextProps | undefined>(
   undefined
